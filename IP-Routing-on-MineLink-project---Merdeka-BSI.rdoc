@@ -1,3 +1,1 @@
 Ini adalah page IP Routing untuk project MineLink site Merdeka BSI
-
-![image](https://user-images.githubusercontent.com/124848877/217697171-422e8395-6e60-4153-b107-14067487370f.png)
