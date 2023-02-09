@@ -1,0 +1,22 @@
+Berikut adalah flowchart ip routing untuk project MineLink BSI
+
+!https://user-images.githubusercontent.com/124848877/217702892-b01e6d8a-d16a-4494-93ad-d616f18a16c1.png!
+Menambahkan routing static agar kedua interface GSM dan WIFI bisa digunakan untuk sync data
+<pre><code>add route 10.10.80.0 MASK 255.255.255.0 192.168.1.2 METRIC 1 -p
+add route 192.168.41.9 MASK 255.255.255.255 192.168.1.2 METRIC 2 -p
+</code></pre>
+
+Jika di dalam Presistence Route ada IP Default 0.0.0.0 , hapus dengan perintah berikut:
+<pre><code>route delete 0.0.0.0 192.168.1.2</code></pre>
+
+Cek ulang table routing:
+<pre><code>route print</code></pre>
+
+Tes koneksi ke arah server menggunakan interface GSM
+<pre><code>ping fms.tujuhbukit.com</code></pre>
+
+Tes koneksi ke arah server menggunakan interface WIFI
+<pre><code>ping 192.168.41.9</code></pre>
+
+Jika sudah sesuai simpan configurasi dengan cara:
+<pre><code>ewfmgr c: -commit</code></pre>
